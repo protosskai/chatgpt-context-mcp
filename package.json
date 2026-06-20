@@ -1,0 +1,47 @@
+{
+  "name": "chatgpt-context-mcp",
+  "version": "0.1.0",
+  "description": "A local MCP server for importing private ChatGPT conversation context into Codex, Claude Code, and other MCP clients",
+  "type": "module",
+  "bin": {
+    "chatgpt-context-mcp": "dist/src/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/server.ts",
+    "start:mcp": "tsx src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check": "npm test && npm run typecheck && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "chatgpt",
+    "codex",
+    "claude-code",
+    "context",
+    "typescript"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/chatgpt-context-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OWNER/chatgpt-context-mcp/issues"
+  },
+  "homepage": "https://github.com/OWNER/chatgpt-context-mcp#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.14",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="${CHATGPT_CODEX_MCP_ENV_FILE:-$HOME/.config/chatgpt-context-mcp/env}"
+
+ORIGINAL_CHATGPT_BEARER_TOKEN="${CHATGPT_BEARER_TOKEN-}"
+ORIGINAL_CHATGPT_ACCOUNT_ID="${CHATGPT_ACCOUNT_ID-}"
+ORIGINAL_CHATGPT_CODEX_MCP_CACHE_DIR="${CHATGPT_CODEX_MCP_CACHE_DIR-}"
+
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$ENV_FILE"
+  set +a
+fi
+
+if [[ -n "$ORIGINAL_CHATGPT_BEARER_TOKEN" ]]; then
+  export CHATGPT_BEARER_TOKEN="$ORIGINAL_CHATGPT_BEARER_TOKEN"
+fi
+
+if [[ -n "$ORIGINAL_CHATGPT_ACCOUNT_ID" ]]; then
+  export CHATGPT_ACCOUNT_ID="$ORIGINAL_CHATGPT_ACCOUNT_ID"
+fi
+
+if [[ -n "$ORIGINAL_CHATGPT_CODEX_MCP_CACHE_DIR" ]]; then
+  export CHATGPT_CODEX_MCP_CACHE_DIR="$ORIGINAL_CHATGPT_CODEX_MCP_CACHE_DIR"
+fi
+
+exec node "$PROJECT_ROOT/dist/src/server.js"
